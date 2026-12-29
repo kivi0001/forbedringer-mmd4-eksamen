@@ -46,7 +46,7 @@ export const getStoryblokApi = storyblokInit({
     guest_blogger_section: GuestBloggers,
     guest_blogger: GuestBloggerCard,
     blog_post_section: BlogPostSection,
-    blog_post: BlogPost,
+    blog_post_card: BlogPost,
   },
   apiOptions: {
     region: "eu",
