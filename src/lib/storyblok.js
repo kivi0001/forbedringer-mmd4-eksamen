@@ -17,6 +17,7 @@ import GuestBloggerCard from "@/components/blog/guest_bloggers/GuestBloggerCard"
 import BlogPostSection from "@/components/blog/blogposts/BlogPostSection";
 import BlogPost from "@/components/blog/blogposts/BlogPost";
 import IndividualBlogPage from "@/components/page_components/IndividualBlogPage";
+import IndividualBlogPost from "@/components/blogpost/IndividualBlogPost";
 
 import {
   apiPlugin,
