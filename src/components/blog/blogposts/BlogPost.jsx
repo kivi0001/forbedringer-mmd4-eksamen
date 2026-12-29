@@ -3,13 +3,13 @@ import { storyblokEditable } from "@storyblok/react";
 
 const BlogPost = ({ story }) => {
   const content = story?.content;
-
   if (!content) return null;
 
   return (
     <Link
       href={`/${story.full_slug}`}
       className="blog-post-card-link"
+      {...storyblokEditable(content)}
     >
       <article className="blog-post-card-div">
         <div className="blog-post-image-div">

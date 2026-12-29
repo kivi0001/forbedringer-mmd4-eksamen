@@ -1,11 +1,14 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { draftMode } from "next/headers";
 import { getStoryblokApi } from "@/lib/storyblok";
 import { StoryblokStory } from "@storyblok/react/rsc";
+import Loading from "@/lib/loading";
 
-export default async function BlogPostPage({
-  params,
-}) {
+async function BlogPostContent({ params }) {
+  await connection();
+
   const { slug } = await params;
   const draft = await draftMode();
   const storyblokApi = getStoryblokApi();
@@ -24,4 +27,12 @@ export default async function BlogPostPage({
   }
 
   return <StoryblokStory story={data.story} />;
+}
+
+export default function BlogPostPage({ params }) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <BlogPostContent params={params} />
+    </Suspense>
+  );
 }

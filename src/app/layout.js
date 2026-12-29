@@ -38,14 +38,15 @@ export default function RootLayout({ children }) {
         className={`${ManufacturingConsent.variable} ${RobotoCondensed.variable} h-full antialiased`}
       >
         <body className="min-h-full flex flex-col">
-          <div className="sticky-container">
-            <Header />
-          </div>
           <Suspense fallback={<Loading />}>
+            <div className="sticky-container">
+              <Header />
+            </div>
             {children}
+
+            <PopUpNewsletter></PopUpNewsletter>
+            <Footer />
           </Suspense>
-          <PopUpNewsletter></PopUpNewsletter>
-          <Footer />
         </body>
       </html>
     </StoryblokProvider>
