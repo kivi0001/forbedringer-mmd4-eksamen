@@ -12,6 +12,9 @@ async function StoryblokContent() {
     `cdn/stories/blog`,
     {
       version: "draft",
+      resolve_relations:
+        "blog_post_section.blog_post",
+      resolve_links: "url",
     },
   );
 

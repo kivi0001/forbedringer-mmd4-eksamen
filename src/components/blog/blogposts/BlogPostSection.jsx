@@ -8,7 +8,14 @@ const BlogPostSection = ({ blok }) => {
   /* Reference: Microsoft, 2026. Copilot (baseret på GPT-6 Luna) [Lokaliseret 09/12/2026] */
   const [visibleCount, setVisibleCount] =
     useState(8);
-  const posts = blok.blog_post ?? [];
+  const posts = Array.isArray(blok.blog_post)
+    ? blok.blog_post.filter(
+        (story) =>
+          story &&
+          typeof story === "object" &&
+          story.content,
+      )
+    : [];
   const visiblePosts = posts.slice(
     0,
     visibleCount,
@@ -25,10 +32,10 @@ const BlogPostSection = ({ blok }) => {
           {blok.title}
         </h2>
         <div className="blog-post-container">
-          {visiblePosts.map((card) => (
+          {visiblePosts.map((story) => (
             <BlogPost
-              key={card._uid}
-              blok={card}
+              key={story.uuid}
+              story={story}
             />
           ))}
         </div>

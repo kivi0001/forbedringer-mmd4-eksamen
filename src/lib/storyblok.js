@@ -21,6 +21,7 @@ import {
   apiPlugin,
   storyblokInit,
 } from "@storyblok/react/rsc";
+import IndividualBlogPage from "@/components/page_components/IndividualBlogPage";
 
 export const getStoryblokApi = storyblokInit({
   accessToken:
@@ -30,6 +31,7 @@ export const getStoryblokApi = storyblokInit({
     page: Page,
     work: WorkPage,
     blog: BlogPage,
+    individual_blog: IndividualBlogPage,
     personal_tarot_section: PersonalTarot,
     hero_section: Hero,
     testimonials: Testimonials,
