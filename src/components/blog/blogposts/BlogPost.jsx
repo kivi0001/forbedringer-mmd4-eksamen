@@ -1,20 +1,14 @@
 import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react";
 
-const BlogPost = ({ blok }) => {
-  const post = blok?.post?.content
-    ? blok.post
-    : blok?.post?.[0];
+const BlogPost = ({ story }) => {
+  const content = story?.content;
 
-  if (!post?.content) {
-    return null;
-  }
-
-  const content = post.content;
+  if (!content) return null;
 
   return (
     <Link
-      href={`/${post.full_slug}`}
+      href={`/${story.full_slug}`}
       className="blog-post-card-link"
     >
       <article
