@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react";
-import StoryblokButton from "@/components/buttons/StoryblokButton";
 
-const BlogPost = ({ story }) => {
-  const blok = story?.content;
+const BlogPost = ({ blok }) => {
+  const post = blok?.post?.content
+    ? blok.post
+    : blok?.post?.[0];
 
-  if (!blok) {
+  if (!post?.content) {
     return null;
   }
+
+  const content = post.content;
+
   return (
     <Link
-      href={`/${story.full_slug}`}
+      href={`/${post.full_slug}`}
       className="blog-post-card-link"
     >
       <article
@@ -18,29 +22,31 @@ const BlogPost = ({ story }) => {
         className="blog-post-card-div"
       >
         <div className="blog-post-image-div">
-          {blok.image?.filename && (
+          {content.image?.filename && (
             <img
-              src={blok.image.filename}
+              src={content.image.filename}
               alt={
-                blok.image.alt ||
-                blok.headline ||
+                content.image.alt ||
+                content.headline ||
                 ""
               }
               className="blog-post-card-image"
             />
           )}
         </div>
+
         <div className="blog-post-text-div">
           <p className="blog-post-date">
-            {blok.date}
+            {content.date}
           </p>
           <h3 className="blog-post-headline">
-            {blok.headline}
+            {content.headline}
           </h3>
           <p className="blog-post-description">
-            {blok.description}
+            {content.description}
           </p>
         </div>
+
         <div className="blog-post-btn-div">
           read more
         </div>
@@ -48,4 +54,5 @@ const BlogPost = ({ story }) => {
     </Link>
   );
 };
+
 export default BlogPost;

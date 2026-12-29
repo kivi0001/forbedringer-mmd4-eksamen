@@ -16,12 +16,12 @@ import GuestBloggers from "@/components/blog/guest_bloggers/GuestBloggers";
 import GuestBloggerCard from "@/components/blog/guest_bloggers/GuestBloggerCard";
 import BlogPostSection from "@/components/blog/blogposts/BlogPostSection";
 import BlogPost from "@/components/blog/blogposts/BlogPost";
+import IndividualBlogPage from "@/components/page_components/IndividualBlogPage";
 
 import {
   apiPlugin,
   storyblokInit,
 } from "@storyblok/react/rsc";
-import IndividualBlogPage from "@/components/page_components/IndividualBlogPage";
 
 export const getStoryblokApi = storyblokInit({
   accessToken:
