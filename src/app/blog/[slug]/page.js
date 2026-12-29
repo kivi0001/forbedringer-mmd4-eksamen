@@ -31,8 +31,10 @@ async function BlogPostContent({ params }) {
 
 export default function BlogPostPage({ params }) {
   return (
-    <Suspense fallback={<Loading />}>
-      <BlogPostContent params={params} />
-    </Suspense>
+    <main className="page">
+      <Suspense fallback={<Loading />}>
+        <BlogPostContent params={params} />
+      </Suspense>
+    </main>
   );
 }
