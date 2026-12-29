@@ -11,10 +11,7 @@ const BlogPost = ({ story }) => {
       href={`/${story.full_slug}`}
       className="blog-post-card-link"
     >
-      <article
-        {...storyblokEditable(blok)}
-        className="blog-post-card-div"
-      >
+      <article className="blog-post-card-div">
         <div className="blog-post-image-div">
           {content.image?.filename && (
             <img
