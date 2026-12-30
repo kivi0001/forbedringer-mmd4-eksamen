@@ -3,10 +3,9 @@ import { storyblokEditable } from "@storyblok/react";
 const BlokImage = ({ blok }) => {
   return (
     <div
-      className="blok-image-div"
+      className="blok-img-div"
       {...storyblokEditable(blok)}
     >
-      {" "}
       {blok.image?.filename && (
         <img
           src={blok.image.filename}
@@ -14,6 +13,9 @@ const BlokImage = ({ blok }) => {
           className="blok-image-img"
         />
       )}
+      <p className="blok-img-description">
+        {blok.image_description}
+      </p>
     </div>
   );
 };

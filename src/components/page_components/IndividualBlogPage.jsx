@@ -18,22 +18,25 @@ export default function IndividualBlogPage({
       </section>
       <section className="individual-blog-wrapper">
         <article className="individual-blog-article">
-          <section className="individual-blog-header-section">
+          <div className="individual-blog-header-div">
             <h1 className="individual-blog-headline">
               {blok.headline}
             </h1>
             <div className="individual-blog-date-and-author-div">
               <div className="individual-blog-date-div">
                 <p className="individual-blog-date">
-                  Posted on:
+                  Posted on:{" "}
                   <span className="individual-blog-post-author-name">
                     {blok.date}
                   </span>
                 </p>
               </div>
+              <p className="individual-blog-post-divider">
+                |
+              </p>
               <div className="individual-blog-post-author-div">
                 <p className="individual-blog-post-author-introduction">
-                  Written by:
+                  Written by:{" "}
                   <span className="individual-blog-post-author-name">
                     {blok.author}
                   </span>
@@ -49,31 +52,31 @@ export default function IndividualBlogPage({
                     blok.headline ||
                     ""
                   }
-                  className="individual-blog-hero-image"
+                  className="individual-blog-hero-img"
                 />
               )}
               <p className="individual-blog-description">
                 {blok.description}
               </p>
             </div>
-          </section>
+          </div>
 
-          <section>
+          <div className="individual-blog-richtext-div">
             {blok.article_content && (
-              <div className="individual-blog-richtext">
+              <div className="individual-blog-richtext-content">
                 <BlogRichText
                   doc={blok.article_content}
                 />
               </div>
             )}
-          </section>
+          </div>
 
-          <section className="individual-blog-post-reactions">
+          <div className="individual-blog-post-reactions">
             <BlogReactions
               options={blok.options}
               postId={blok._uid}
             />
-          </section>
+          </div>
         </article>
       </section>
     </section>

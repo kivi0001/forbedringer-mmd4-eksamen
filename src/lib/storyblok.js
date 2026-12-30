@@ -20,7 +20,9 @@ import IndividualBlogPage from "@/components/page_components/IndividualBlogPage"
 import Disclaimer from "@/components/blog/blogposts/bloglayout/Disclaimer";
 import Quote from "@/components/blog/blogposts/bloglayout/Quote";
 import BlokLayoutOne from "@/components/blog/blogposts/bloglayout/BlokLayoutOne";
+import BlokLayoutTwo from "@/components/blog/blogposts/bloglayout/BlokLayoutTwo";
 import BlogRichText from "@/components/blog/blogposts/bloglayout/BlogRichText";
+import BlokImage from "@/components/blog/blogposts/bloglayout/BlokImage";
 
 import {
   apiPlugin,
@@ -54,7 +56,9 @@ export const getStoryblokApi = storyblokInit({
     disclaimer_box: Disclaimer,
     quote_box: Quote,
     blok_one: BlokLayoutOne,
+    blok_two: BlokLayoutTwo,
     article_content: BlogRichText,
+    blok_image: BlokImage,
   },
   apiOptions: {
     region: "eu",

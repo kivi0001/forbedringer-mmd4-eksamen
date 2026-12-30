@@ -8,8 +8,6 @@ export default function BlogReactions({
 }) {
   const [selected, setSelected] = useState([]);
   const storageKey = `blog-reactions-${postId}`;
-
-  // Hent brugerens tidligere klik fra localStorage ved indlæsning
   useEffect(() => {
     if (!postId) return;
     try {
@@ -20,7 +18,7 @@ export default function BlogReactions({
       }
     } catch (error) {
       console.error(
-        "Kunne ikke læse fra localStorage:",
+        "Couldn't read local storage:",
         error,
       );
     }
@@ -45,7 +43,7 @@ export default function BlogReactions({
         );
       } catch (error) {
         console.error(
-          "Kunne ikke gemme i localStorage:",
+          "Couldn't save to Local Storage:",
           error,
         );
       }
@@ -55,9 +53,9 @@ export default function BlogReactions({
   };
 
   return (
-    <section className="blog-reactions-section">
+    <div className="blog-reactions-div">
       <p className="blog-reactions-title">
-        Reactions
+        Tell us how you feel
       </p>
       <div className="blog-reactions-list">
         {options.map((option, index) => {
@@ -84,6 +82,6 @@ export default function BlogReactions({
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }
