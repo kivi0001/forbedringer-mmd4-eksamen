@@ -20,6 +20,7 @@ import IndividualBlogPage from "@/components/page_components/IndividualBlogPage"
 import Disclaimer from "@/components/blog/blogposts/bloglayout/Disclaimer";
 import Quote from "@/components/blog/blogposts/bloglayout/Quote";
 import BlokLayoutOne from "@/components/blog/blogposts/bloglayout/BlokLayoutOne";
+import BlogRichText from "@/components/blog/blogposts/bloglayout/BlogRichText";
 
 import {
   apiPlugin,

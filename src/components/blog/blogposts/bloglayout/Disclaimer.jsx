@@ -1,3 +1,5 @@
+"use client";
+
 import { storyblokEditable } from "@storyblok/react";
 
 const Disclaimer = ({ blok }) => {
@@ -7,7 +9,7 @@ const Disclaimer = ({ blok }) => {
       {...storyblokEditable(blok)}
     >
       <p>
-        <strong>DISCLAIMER:</strong>
+        <strong>DISCLAIMER: </strong>
         {blok.disclaimer_text}
       </p>
     </div>
