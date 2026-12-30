@@ -4,7 +4,6 @@ import { StoryblokRichText } from "@storyblok/react";
 
 export default function IndividualBlogPage({
   blok,
-  article,
 }) {
   return (
     <main
