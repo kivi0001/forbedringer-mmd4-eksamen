@@ -1,7 +1,10 @@
 import { storyblokEditable } from "@storyblok/react/rsc";
+import Link from "next/link";
+import { StoryblokRichText } from "@storyblok/react";
 
 export default function IndividualBlogPage({
   blok,
+  article,
 }) {
   return (
     <main
@@ -9,7 +12,15 @@ export default function IndividualBlogPage({
       {...storyblokEditable(blok)}
     >
       <section>
-        <article className="individual-blog-wrapper">
+        <Link
+          href={"/blog"}
+          className="yellow-btn individual-blog-back-btn"
+        >
+          Go back to the blog
+        </Link>
+      </section>
+      <section className="individual-blog-wrapper">
+        <article className="individual-blog-article">
           {blok.image?.filename && (
             <img
               src={blok.image.filename}
@@ -32,9 +43,16 @@ export default function IndividualBlogPage({
             {blok.description}
           </p>
 
-          {/* Når I tilføjer et Richtext-felt til brødteksten senere, skal det renderes her */}
+          {blok.article_content && (
+            <div className="individual-blog-richtext">
+              <StoryblokRichText
+                doc={blok.article_content}
+              ></StoryblokRichText>
+            </div>
+          )}
         </article>
       </section>
+      <section></section>
     </main>
   );
 }
