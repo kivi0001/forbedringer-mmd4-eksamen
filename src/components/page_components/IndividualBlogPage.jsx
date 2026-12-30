@@ -100,6 +100,7 @@ export default function IndividualBlogPage({
               <div className="individual-blog-richtext">
                 <StoryblokRichText
                   doc={blok.article_content}
+                  resolvers={customResolvers}
                 />
               </div>
             )}
@@ -107,6 +108,7 @@ export default function IndividualBlogPage({
           <section className="individual-blog-post-reactions">
             <BlogReactions
               options={blok.options}
+              postId={blok._uid}
             />
           </section>
         </article>
