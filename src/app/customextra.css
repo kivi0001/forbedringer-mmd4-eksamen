@@ -1335,7 +1335,7 @@ footer {
     minmax(300px, 1fr)
   );
   gap: 2em;
-  margin-inline: 2em;
+  /* margin-inline: 2em; */
   margin-block: var(--section-spacing);
   place-items: center;
 }
@@ -1356,7 +1356,7 @@ footer {
   width: 100%;
   background-color: var(--off-black);
   padding: 1rem;
-  max-height: 460px;
+  max-height: 500px;
   min-height: max-content;
   height: 100%;
   align-items: stretch;

@@ -2,6 +2,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import Link from "next/link";
 import { StoryblokRichText } from "@storyblok/react";
 import { StoryblokServerComponent } from "@storyblok/react/rsc";
+import BlogReactions from "./BlogReactions";
 
 export default function IndividualBlogPage({
   blok,
@@ -83,6 +84,7 @@ export default function IndividualBlogPage({
               ></StoryblokRichText>
             </div>
           )}
+          <BlogReactions options={blok.options} />
         </article>
       </section>
       <section></section>
