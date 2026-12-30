@@ -20,7 +20,7 @@ const BlokLayoutOne = ({ blok }) => {
               blok.headline ||
               ""
             }
-            className="individual-blog-hero-image"
+            className="blok-one-image"
           />
         )}
       </div>
