@@ -54,6 +54,7 @@ export const getStoryblokApi = storyblokInit({
     disclaimer_box: Disclaimer,
     quote_box: Quote,
     blok_one: BlokLayoutOne,
+    article_content: BlogRichText,
   },
   apiOptions: {
     region: "eu",
