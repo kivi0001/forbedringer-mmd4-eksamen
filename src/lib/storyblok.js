@@ -18,6 +18,8 @@ import BlogPostSection from "@/components/blog/blogposts/BlogPostSection";
 import BlogPost from "@/components/blog/blogposts/BlogPost";
 import IndividualBlogPage from "@/components/page_components/IndividualBlogPage";
 import Disclaimer from "@/components/blog/blogposts/bloglayout/Disclaimer";
+import Quote from "@/components/blog/blogposts/bloglayout/Quote";
+import BlokLayoutOne from "@/components/blog/blogposts/bloglayout/BlokLayoutOne";
 
 import {
   apiPlugin,
@@ -49,6 +51,8 @@ export const getStoryblokApi = storyblokInit({
     blog_post_section: BlogPostSection,
     blog_post_card: BlogPost,
     disclaimer_box: Disclaimer,
+    quote_box: Quote,
+    blok_one: BlokLayoutOne,
   },
   apiOptions: {
     region: "eu",
