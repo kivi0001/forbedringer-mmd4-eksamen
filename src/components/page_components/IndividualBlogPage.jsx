@@ -7,10 +7,7 @@ export default function IndividualBlogPage({
   blok,
 }) {
   return (
-    <main
-      className="page"
-      {...storyblokEditable(blok)}
-    >
+    <section {...storyblokEditable(blok)}>
       <section>
         <Link
           href={"/blog"}
@@ -79,6 +76,6 @@ export default function IndividualBlogPage({
           </section>
         </article>
       </section>
-    </main>
+    </section>
   );
 }
