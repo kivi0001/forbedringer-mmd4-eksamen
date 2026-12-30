@@ -55,36 +55,60 @@ export default function IndividualBlogPage({
       </section>
       <section className="individual-blog-wrapper">
         <article className="individual-blog-article">
-          {blok.image?.filename && (
-            <img
-              src={blok.image.filename}
-              alt={
-                blok.image.alt ||
-                blok.headline ||
-                ""
-              }
-              className="individual-blog-hero-image"
-            />
-          )}
-
-          <p className="individual-blog-date">
-            {blok.date}
-          </p>
-          <h1 className="individual-blog-headline">
-            {blok.headline}
-          </h1>
-          <p className="individual-blog-description">
-            {blok.description}
-          </p>
-
-          {blok.article_content && (
-            <div className="individual-blog-richtext">
-              <StoryblokRichText
-                doc={blok.article_content}
-              ></StoryblokRichText>
+          <section className="individual-blog-header-section">
+            <h1 className="individual-blog-headline">
+              {blok.headline}
+            </h1>
+            <div className="individual-blog-date-and-author-div">
+              <div className="individual-blog-date-div">
+                <p className="individual-blog-date">
+                  Posted on:
+                  <span className="individual-blog-post-author-name">
+                    {blok.date}
+                  </span>
+                </p>
+              </div>
+              <div className="individual-blog-post-author-div">
+                <p className="individual-blog-post-author-introduction">
+                  Written by:
+                  <span className="individual-blog-post-author-name">
+                    {blok.author}
+                  </span>
+                </p>
+              </div>
             </div>
-          )}
-          <BlogReactions options={blok.options} />
+            <div className="individual-blog-post-img-and-description-div">
+              {blok.image?.filename && (
+                <img
+                  src={blok.image.filename}
+                  alt={
+                    blok.image.alt ||
+                    blok.headline ||
+                    ""
+                  }
+                  className="individual-blog-hero-image"
+                />
+              )}
+              <p className="individual-blog-description">
+                {blok.description}
+              </p>
+            </div>
+          </section>
+          <section className="individual-blog-blok-one"></section>
+          <section>
+            {blok.article_content && (
+              <div className="individual-blog-richtext">
+                <StoryblokRichText
+                  doc={blok.article_content}
+                />
+              </div>
+            )}
+          </section>
+          <section className="individual-blog-post-reactions">
+            <BlogReactions
+              options={blok.options}
+            />
+          </section>
         </article>
       </section>
       <section></section>

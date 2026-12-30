@@ -17,6 +17,7 @@ import GuestBloggerCard from "@/components/blog/guest_bloggers/GuestBloggerCard"
 import BlogPostSection from "@/components/blog/blogposts/BlogPostSection";
 import BlogPost from "@/components/blog/blogposts/BlogPost";
 import IndividualBlogPage from "@/components/page_components/IndividualBlogPage";
+import Disclaimer from "@/components/blog/blogposts/bloglayout/Disclaimer";
 
 import {
   apiPlugin,
@@ -47,6 +48,7 @@ export const getStoryblokApi = storyblokInit({
     guest_blogger: GuestBloggerCard,
     blog_post_section: BlogPostSection,
     blog_post_card: BlogPost,
+    disclaimer_box: Disclaimer,
   },
   apiOptions: {
     region: "eu",
