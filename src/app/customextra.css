@@ -1356,6 +1356,10 @@ footer {
   width: 100%;
   background-color: var(--off-black);
   padding: 1rem;
+  max-height: 460px;
+  min-height: max-content;
+  height: 100%;
+  align-items: stretch;
 }
 
 .blog-post-image-div {
@@ -1379,13 +1383,28 @@ footer {
 }
 
 .blog-post-headline {
-  font-size: var(--h3-font-size);
+  font-size: var(--h4-font-size);
   text-transform: uppercase;
   font-weight: var(--font-weight-medium);
 }
 
 .blog-post-description {
   font-size: var(--p-font-size);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blog-post-author-div {
+  display: flex;
+
+  .blog-post-author-introduction {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .blog-post-author-name {
+    font-weight: var(--font-weight-normal);
+  }
 }
 
 .blog-post-btn-div {

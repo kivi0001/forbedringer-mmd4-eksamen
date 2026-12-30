@@ -30,16 +30,24 @@ const BlogPost = ({ story }) => {
           <p className="blog-post-date">
             {content.date}
           </p>
-          <h3 className="blog-post-headline">
+          <p className="blog-post-headline">
             {content.headline}
-          </h3>
+          </p>
           <p className="blog-post-description">
             {content.description}
           </p>
+          <div className="blog-post-author-div">
+            <p className="blog-post-author-introduction">
+              Written by:{" "}
+              <span className="blog-post-author-name">
+                {content.author}
+              </span>
+            </p>
+          </div>
         </div>
 
-        <div className="blog-post-btn-div">
-          read more
+        <div className="blog-post-btn-div yellow-btn">
+          Dive in
         </div>
       </article>
     </Link>
