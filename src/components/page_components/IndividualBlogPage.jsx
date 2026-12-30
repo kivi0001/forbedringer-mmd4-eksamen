@@ -1,10 +1,44 @@
 import { storyblokEditable } from "@storyblok/react/rsc";
 import Link from "next/link";
 import { StoryblokRichText } from "@storyblok/react";
+import { StoryblokServerComponent } from "@storyblok/react/rsc";
 
 export default function IndividualBlogPage({
   blok,
 }) {
+  const customResolvers = {
+    image: (node) => {
+      const { src, alt, title } =
+        node.attrs || {};
+      if (!src) return null;
+      return (
+        <figure className="richtext-img-wrapper">
+          <img
+            src={src}
+            alt={alt || ""}
+            className="richtext-inline-img"
+          ></img>{" "}
+          {title && (
+            <figcaption className="richtext-img-caption">
+              {title}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
+    blok: (node) => {
+      const { body } = node.attrs || {};
+      if (!Array.isArray(body)) return null;
+
+      return body.map((nestedBlok) => (
+        <StoryblokServerComponent
+          blok={nestedBlok}
+          key={nestedBlok._uid}
+        ></StoryblokServerComponent>
+      ));
+    },
+  };
+
   return (
     <main
       className="page"
